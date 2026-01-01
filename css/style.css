@@ -1,0 +1,731 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Para el body*/
+body {
+
+  /* Tipografías */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Fondo */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  /* Minimo altura */
+  min-height: 100vh;
+
+  /* Separación interna d e20 píxeles por cada lado */
+  padding: 20px;
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Centra el contenido verticalmente */
+  align-items: center;
+}
+
+/* Contenedor principal */
+.container {
+
+  /* Color de fondo blanco */
+  background: white;
+
+  /* Bordes redondeados de 20 píxeles a cada lado */
+  border-radius: 20px;
+
+  /* Sombra */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  /* Separación interna de 40 píxeles */
+  padding: 40px;
+
+  /* Máximo de anchura, 750 píxeles */
+  max-width: 750px;
+
+  /* Para qu e ocupe todo el ancho */
+  width: 100%;
+}
+
+/* Para el h1*/
+h1 {
+
+  /* Tamaño de fuente 3 veces el de su contenedor */
+  font-size: 3em;
+
+  /* Color de la fuente 3333 */
+  color: #333;
+
+  /* Texto centrado */
+  text-align: center;
+
+  /* Separación inferior de 10 píxeles */
+  margin-bottom: 10px;
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Centra el contenido verticalmente */
+  align-items: center;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Separación entre elementos */
+  gap: 10px;
+}
+
+
+/* Para el icono del título */
+.icono-titulo {
+
+  /* Ancho de 80 píxeles */
+  width: 80px;
+
+  /* Alto de 80 píxeles */
+  height: 80px;
+
+  /* La imagen se ajusta completamente dentro */
+  object-fit: contain;
+
+  /* Sombra siguiendo la forma real del objeto */
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+
+}
+
+/* Para el tablero  */
+.tablero-contenedor {
+
+  /* Activamos el grid */
+  display: grid;
+
+  /* Definimos las columnas */
+  grid-template-columns: 30px repeat(8, 1fr) 30px;
+
+  /* Definimos las filas */
+  grid-template-rows: 30px repeat(8, 1fr) 30px;
+
+  /* Sion espacio entre las celdas del grid */
+  gap: 0;
+
+  /* Separación vertical de 30 píxeles */
+  margin: 0 auto 30px;
+
+  /* Máximo de anchura 700 píxeles */
+  max-width: 700px;
+}
+
+/* PERÍMETRO DEL TABLERO */
+/* Definición de los bordes y sus radius */
+
+/* Esquina superior izquierda */
+.coordenada-esquina-superior-izquierda {
+  border-top: 2px solid #333;
+  border-left: 2px solid #333;
+  border-right: 1px solid #ddd;
+  border-top-left-radius: 10px;
+}
+
+/* Esquina superior derecha */
+.coordenada-esquina-superior-derecha {
+  border-top: 2px solid #333;
+  border-right: 2px solid #333;
+  border-left: 1px solid #ddd;
+  border-top-right-radius: 10px;
+}
+
+/* Esquina inferior izquierda */
+.coordenada-esquina-inferior-izquierda {
+  border-top: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  border-left: 2px solid #333;
+  border-bottom: 2px solid #333;
+  border-bottom-left-radius: 10px;
+}
+
+/* Esquina inferior derecha */
+.coordenada-esquina-inferior-derecha {
+  border-top: 1px solid #ddd;
+  border-right: 2px solid #333;
+  border-left: 1px solid #ddd;
+  border-bottom: 2px solid #333;
+  border-bottom-right-radius: 10px;
+}
+
+/* 
+Para las caras exteriores:
+  -superior
+  -inferior
+  -izquierda
+  -derecha 
+del tablero */
+.coordenada-superior,
+.coordenada-inferior,
+.coordenada-izquierda,
+.coordenada-derecha {
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Centra el contenido verticalmente */
+  align-items: center;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Fuente en negrita */
+  font-weight: bold;
+
+  /* Tamaño de fuente */
+  font-size: 0.9em;
+
+  /* Color de la fuente #333 */
+  color: #333;
+
+  /* Color de fondo #f8f9fa */
+  background: #f8f9fa;
+}
+
+.coordenada-superior {
+  border-top: 2px solid #333;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+}
+
+.coordenada-inferior {
+  border-bottom: 2px solid #333;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+}
+
+.coordenada-izquierda,
+.coordenada-derecha {
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.coordenada-izquierda {
+  border-left: 2px solid #333;
+}
+
+.coordenada-derecha {
+  border-right: 2px solid #333;
+}
+
+/* Para las casillas  */
+.casilla {
+
+  /* Mantenemos proporción de aspecto cuadrado (1:1) */
+  aspect-ratio: 1;
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Centra el contenido verticalmente */
+  align-items: center;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Punto de referencia para elementos hijos */
+  position: relative;
+
+  /* Sin separaciones internas */
+  padding: 0;
+
+  /* Sin separaciones externas */
+  margin: 0;
+
+  /* 
+  Borde de 1 píxel, sólido y de color negro 
+  con 10% de opacidad 
+  */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Para las casillas blancas, un blanco marfil */
+.casilla.blanca {
+  background: #f0d9b5;
+}
+
+/* Para las casillas negras, un gis oscuro */
+.casilla.negra {
+  background: #222222;
+}
+
+/* Para la imagen de la pieza */
+.imagen-pieza {
+
+  /* Para que coja todo el ancho */
+  width: 100%;
+
+  /* Para que coja todo el alto */
+  height: 100%;
+
+  /* La imagen se ajusta completamente dentro */
+  object-fit: contain;
+
+  /* Cursor por defecto */
+  cursor: default;
+
+  /* Desactiva todos los eventos del ratón sobre la imagen */
+  pointer-events: none;
+
+  /* Sombra siguiendo la forma real del objeto */
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+
+  /* Agrandamos la imagen un 30% */
+  /* Para los navegadores antiguos 
+  Ya no son necesarios estos prefijos para los 
+  navegadores antiguos, pero por si acaso, los pongo 
+  */
+  -webkit-transform: scale(1.3);
+  -moz-transform: scale(1.3);
+  -ms-transform: scale(1.3);
+  -o-transform: scale(1.3);
+  /* Para los navegadores modernos */
+  transform: scale(1.3);
+}
+
+/* Para el formulario */
+.formulario {
+
+  /* Para que ocupe todo el ancho */
+  width: 100%;
+
+  /* Para que ocupe todo el alto */
+  height: 100%;
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Centra el contenido verticalmente */
+  align-items: center;
+
+  /* Sin separación externa */
+  margin: 0;
+
+  /* Sin separación interna */
+  padding: 0;
+}
+
+/* Para los botones de movimiento */
+.btn-movimiento {
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Centra el contenido verticalmente */
+  align-items: center;
+
+  /* Para que ocupe todo el ancho */
+  width: 100%;
+
+  /* Para que ocupe todo el alto */
+  height: 100%;
+
+  /* Sin bordes */
+  border: none;
+
+  /* Fondo transparente */
+  background: transparent;
+
+  /* Cursor del puntero */
+  cursor: pointer;
+
+  /* Sin separación externa */
+  margin: 0;
+
+  /* Sin separación interna */
+  padding: 0;
+
+  /* transición suave */
+  transition: all 0.2s ease;
+}
+
+/* 
+Para cuando pase por encima el cursor 
+del botón movimiento
+*/
+.btn-movimiento:hover {
+
+  /* Color de fondo */
+  background: rgba(76, 175, 80, 0.1);
+}
+
+/* 
+Círculos (me gusta mas que el cuadrado) rojos 
+que indican los movimientos posibles  
+*/
+.indicador-movimiento {
+
+  /* Ancho del 70% de la casilla */
+  width: 70%;
+
+  /* Alto del 70% de la casilla */
+  height: 70%;
+
+  /* Color de fondo rojo */
+  background: red;
+
+  /* Para que sea un círculo  */
+  border-radius: 50%;
+
+  /* Bordes de 3 píxeles a cada lado, sólido y de color #388E3C */
+  border: 3px solid #388E3C;
+
+  /* Sombra a los laterales de color verde y con 50% de opacidad */
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.5);
+
+  /* Transición suave */
+  transition: all 0.2s ease;
+}
+
+/* Cuando pasamos el cursor por encima */
+.btn-movimiento:hover .indicador-movimiento {
+
+  /* Color de fondo verde */
+  background: #66BB6A;
+
+  /* Lo agrandamos un 30% */
+  transform: scale(1.3);
+
+  /* Sombra a los laterales de color verde y con 80% de opacidad */
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.8);
+}
+
+/* Para el contenedor de los botones de las piezas */
+.botones-piezas {
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Separación entre los elementos de 10 píxeles */
+  gap: 10px;
+
+  /* 
+  Los elementos qu eno caben en la línea, 
+  saltan a la siguiente 
+  */
+  flex-wrap: wrap;
+
+  /* Separación inferior de 20 píxeles */
+  margin-bottom: 20px;
+}
+
+/* Para cada botón de las piezas */
+.btn-pieza {
+
+  /* Tamaño de fuente, 90% de su contenedor */
+  font-size: 0.9em;
+
+  /* Fuente en negrita */
+  font-weight: bold;
+
+  /* Color de fuente azul*/
+  color: #667eea;
+
+  /* 
+  Separación interna de 15 píxeles por arriba 
+  y por abajo y de 20 píxeles por la derecha y 
+  por la izquierda 
+  */
+  padding: 15px 20px;
+
+  /* Borde de 3 píxeles, sólido y azul */
+  border: 3px solid #667eea;
+
+  /* Color de fondo blanco */
+  background: white;
+
+  /* Bordes redondeados d e10 píxeles a cada lado */
+  border-radius: 10px;
+
+  /* Cursos de puntero */
+  cursor: pointer;
+
+  /* Transición suave */
+  transition: all 0.3s ease;
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Organiza los elementos en columna vertical */
+  flex-direction: column;
+
+  /* Centra el contenido verticalmente */
+  align-items: center;
+
+  /* Separación de 8 píxeles entre lso elementos */
+  gap: 8px;
+
+  /* Mínimo de ancho de 100 pixeles */
+  min-width: 100px;
+}
+
+/* Cuando pasamos el cursor por encima del botón de pieza */
+.btn-pieza:hover {
+
+  /* Color de fondo azul */
+  background: #667eea;
+
+  /* Color de fuente blanca */
+  color: white;
+
+  /* Lo subimos 3 píxeles */
+  transform: translateY(-3px);
+
+  /* Sombra */
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Para el botón que esté activo */
+.btn-pieza.activo {
+
+  /* Color de fondo azul */
+  background: #667eea;
+
+  /* Color de fuente blanca */
+  color: white;
+
+  /* Sombra */
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Para la imagen que sale en cada botón */
+.imagen-boton-pieza {
+
+  /* Ancho de 70 píxeles */
+  width: 70px;
+
+  /* Alto de 70 píxeles */
+  height: 70px;
+
+  /* La imagen se ajusta completamente dentro */
+  object-fit: contain;
+
+  /* Oscurece la imagen un 10% */
+  filter: brightness(0.9);
+}
+
+/*
+ Cuando un botón está activo (seleccionado) O cuando 
+ pasas el ratón por encima, su imagen se vuelve más 
+ brillante y con más contraste
+ */
+.btn-pieza.activo .imagen-boton-pieza,
+.btn-pieza:hover .imagen-boton-pieza {
+
+  /* Aumenta el brillo un 20% más y el contraste un 10% más */
+  filter: brightness(1.2) contrast(1.1);
+}
+
+/* Para el botón reiniciar */
+.btn-reiniciar {
+
+  /* Flexbox para alinear imagen y texto */
+  display: flex;
+
+  /* Centra el contenido verticalmente */
+  align-items: center;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Ocupa todo el ancho */
+  width: 100%;
+
+  /* Tamaño de fuente de un 20% más que el padre */
+  font-size: 1.2em;
+
+  /* Fuente negrita */
+  font-weight: bold;
+
+  /* Separación interior de 15 píxeles por cada lado */
+  padding: 15px;
+
+  /* Sin bordes */
+  border: none;
+
+  /*Color de fondo #e74c3c */
+  background: #e74c3c;
+
+  /* Color de fuente blanca */
+  color: white;
+
+  /* Bordes redondeados de 10 píxeles por cada lado */
+  border-radius: 10px;
+
+  /* Cursor de puntero */
+  cursor: pointer;
+
+  /* Transición suave */
+  transition: all 0.3s ease;
+}
+
+/* Para la imagen dentro del botón reiniciar */
+.btn-reiniciar img {
+
+  /* Separación entre imagen y texto de 8 píxeles */
+  margin-right: 8px;
+
+  /* Altura de 24 píxeles */
+  height: 24px;
+
+  /* Anchura de 24 píxeles */
+  width: 24px;
+}
+
+/* Cuando pasas el cursor por encima del botón reiniciar */
+.btn-reiniciar:hover {
+
+  /* Color de fondo #c0392b */
+  background: #c0392b;
+
+  /* Lo elevamos 2 píxeles hacia arriba */
+  /* Para los navegadores antiguos */
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  -o-transform: translateY(-2px);
+  /* Para los navegadores modernos */
+  transform: translateY(-2px);
+
+  /* Sombra */
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* 
+Para el contenedor de información de la posición actual y 
+la cantidad de movimientos posibles en cada momento 
+*/
+.info {
+
+  /* Activamos el flex */
+  display: flex;
+
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+
+  /* Si no caben en una línea, salta a la siguiente */
+  flex-wrap: wrap;
+
+  /* Separación de 40 píxeles entre los elementos */
+  gap: 40px;
+
+  /* Texto centrado */
+  /*text-align: center;*/
+
+  /* Tamaño de fuente del 90% del padre */
+  font-size: 0.9em;
+
+  /* Color de fuente #666 */
+  color: #666;
+
+  /* Separación externa superior de 20 píxeles */
+  margin-top: 20px;
+
+}
+
+/* Para las etiquetas span */
+span {
+
+  /* Fuente negrita */
+  font-weight: bold;
+
+}
+
+/* Para la imagen reiniciar */
+#image-reiniciar {
+
+  /* Ancho de 2 veces el del padre */
+  width: 2em;
+
+  /* Alto de 2 veces el del padre */
+  height: 2em;
+
+  /* Ponemos la imagen en su sitio */
+  /* Para navegadores antiguos */
+  -webkit-transform: rotate(0deg);
+  -moz-transform: rotate(0deg);
+  -ms-transform: rotate(0deg);
+  -o-transform: rotate(0deg);
+  /* Para navegadores modernos */
+  transform: rotate(0deg);
+
+  /* Transición suave */
+  /* Para navegadores antiguos */
+  -webkit-transition: transform 0.3s ease;
+  -moz-transition: transform 0.3s ease;
+  -ms-transition: transform 0.3s ease;
+  -o-transition: transform 0.3s ease;
+  /* Para navegadores modernos */
+  transition: transform 0.3s ease;
+
+}
+
+/* Animación de giro para reiniciar */
+/* 
+Definimos la animación de rotación 
+de 360 hacia la izquierda 
+*/
+@keyframes girar {
+  from {
+    /* Para los navegadores antiguos */
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    /* Para los navegadores modernos */
+    transform: rotate(0deg);
+  }
+
+  to {
+    /* Para los navegadores antiguos */
+    -webkit-transform: rotate(-360deg);
+    -moz-transform: rotate(-360deg);
+    -ms-transform: rotate(-360deg);
+    -o-transform: rotate(-360deg);
+    /* Para los navegadores modernos */
+    transform: rotate(-360deg);
+
+  }
+}
+
+/* Cuando se detecta que se ha reiniciado */
+#image-reiniciar.girando {
+
+  /* Aplicamos la animación */
+  /* Para navegadores antiguos */
+  -webkit-animation: girar 0.6s ease-in-out;
+  -moz-animation: girar 0.6s ease-in-out;
+  -o-animation: girar 0.6s ease-in-out;
+
+  /* Para navegadores modernos */
+  animation: girar 0.6s ease-in-out;
+}
+
+/* Efecto cuando hacemos hover sobre el botón reiniciar, la imagen gira 90 a la izquierda */
+.btn-reiniciar:hover #image-reiniciar {
+  /* Para los navegadores antiguos */
+  -webkit-transform: rotate(-90deg);
+  -moz-transform: rotate(-90deg);
+  -ms-transform: rotate(-90deg);
+  -o-transform: rotate(-90deg);
+  /* Para los navegadores modernos */
+  transform: rotate(-90deg);
+}
